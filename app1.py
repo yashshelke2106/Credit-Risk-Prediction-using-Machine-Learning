@@ -45,9 +45,13 @@ st.markdown(
         background: linear-gradient(135deg, rgba(79,139,249,.08), rgba(79,139,249,.02));
         border: 1px solid rgba(79,139,249,.25);
         border-radius: 12px;
-        padding: 14px 18px;
+        padding: 12px 14px;
+        min-width: 0;
     }
     div[data-testid="stMetric"] label { color: #6b7a90; }
+    /* Scale metric values with the viewport so 4-across cards never clip them */
+    div[data-testid="stMetricValue"] { font-size: clamp(1.15rem, 2.1vw, 2rem); }
+    div[data-testid="stMetricValue"] > div { overflow: visible; text-overflow: clip; }
     h1, h2, h3 { letter-spacing: -0.02em; }
     </style>
     """,
@@ -144,8 +148,8 @@ if page == "🏠 Home":
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Applicants", f"{len(df):,}")
     c2.metric("Default rate", f"{df['loan_status'].mean():.1%}")
-    c3.metric("Avg loan amount", f"${df['loan_amnt'].mean():,.0f}")
-    c4.metric("Avg interest rate", f"{df['loan_int_rate'].mean():.2f}%")
+    c3.metric("Avg loan", f"${df['loan_amnt'].mean():,.0f}")
+    c4.metric("Avg rate", f"{df['loan_int_rate'].mean():.2f}%")
 
     st.divider()
     left, right = st.columns(2)
