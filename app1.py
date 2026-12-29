@@ -148,7 +148,7 @@ if page == "🏠 Home":
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Applicants", f"{len(df):,}")
     c2.metric("Default rate", f"{df['loan_status'].mean():.1%}")
-    c3.metric("Avg loan", f"${df['loan_amnt'].mean():,.0f}")
+    c3.metric("Avg loan", f"{df['loan_amnt'].mean():,.0f}")
     c4.metric("Avg rate", f"{df['loan_int_rate'].mean():.2f}%")
 
     st.divider()
