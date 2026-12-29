@@ -58,6 +58,14 @@ expect("finding 1", f"from {rf.loc[0,'CV ROC-AUC']:.4f} to {rf.loc[2,'CV ROC-AUC
 expect("finding 1 noise", f"±{rf.loc[2,'CV Std']:.4f} fold noise", f"±{rf.loc[2,'CV Std']:.4f} fold noise")
 expect("app-only drop", f"falls from {rf.loc[2,'CV ROC-AUC']:.4f} to {rf.loc[3,'CV ROC-AUC']:.4f}",
        f"falls from {rf.loc[2,'CV ROC-AUC']:.4f} to {rf.loc[3,'CV ROC-AUC']:.4f}")
+ao = pd.read_csv("reports/application_only.csv")
+for _, r in ao.iterrows():
+    row = (f"| {r.Inputs} | {r['CV ROC-AUC']:.4f} | {r['Cut-off']:.3f} | {r['Approval rate']*100:.1f}% | "
+           f"{r['Defaults declined']*100:.1f}% | {r['Good borrowers declined']*100:.1f}% | {r['Realised profit']/1e6:.2f}M |")
+    expect(f"deployed model, {r.Inputs.lower()}", row, row, readme)
+both = [f"{v:.4f}" for v in ao["CV ROC-AUC"]]
+expect("deployed app-only drop", f"falls from {both[0]} to {both[1]}", f"falls from {both[0]} to {both[1]}", readme)
+expect("model card app-only", f"is {both[1]} instead of {both[0]}", f"is {both[1]} instead of {both[0]}", card)
 
 # ---- scorecard ------------------------------------------------------------------
 sm = json.load(open("reports/scorecard_meta.json"))
